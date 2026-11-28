@@ -12,7 +12,9 @@ jobs:
         run: Get-ChildItem -Filter "Freey*.zip" | ForEach-Object { Expand-Archive $_.FullName -DestinationPath . -Force }
       - name: Arreglo
         shell: pwsh
-        run: (Get-Content FreeyTek/CMakeLists.txt) -replace 'COPY_PLUGIN_AFTER_BUILD TRUE', 'COPY_PLUGIN_AFTER_BUILD FALSE' | Set-Content FreeyTek/CMakeLists.txt
+        run: |
+          (Get-Content FreeyTek/CMakeLists.txt) -replace 'COPY_PLUGIN_AFTER_BUILD TRUE', 'COPY_PLUGIN_AFTER_BUILD FALSE' | Set-Content FreeyTek/CMakeLists.txt
+          (Get-Content FreeyTek/Source/Parameters.h) -replace ',\s+(\w+)\s*=\s*"', ', *$1 = "' | Set-Content FreeyTek/Source/Parameters.h
       - name: Preparar
         working-directory: FreeyTek
         run: cmake -B build -G "Visual Studio 17 2022" -A x64
